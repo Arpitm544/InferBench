@@ -1,0 +1,19 @@
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  revision: "main"
+  dtype: "float16"
+  device: "auto"
+  max_context_length: 2048
+
+generation:
+  max_new_tokens: 64
+  temperature: 0.0
+  top_k: 50
+  top_p: 1.0
+  do_sample: false
+
+seed: 42
+
+paths:
+  results_dir: "results"
+  figures_dir: "figures"

@@ -1,0 +1,29 @@
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  revision: "main"
+  dtype: "float16"
+  device: "auto"
+  max_context_length: 2048
+
+benchmark:
+  warmup_runs: 2
+  repeats: 5
+  prompt: "Explain the key principles of machine learning and neural networks in detail."
+  max_new_tokens: 64
+  context_lengths: [128, 256, 512, 1024]
+  batch_sizes: [1, 2, 4, 8]
+  quantization_precisions: ["fp16", "int8", "int4"]
+
+evaluation:
+  dataset: "Salesforce/wikitext"
+  dataset_config: "wikitext-2-raw-v1"
+  split: "test"
+  max_samples: 32
+  stride: 256
+  max_length: 512
+
+seed: 42
+
+paths:
+  results_dir: "results"
+  figures_dir: "figures"

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferbench"
+version = "0.1.0"
+description = "InferBench — LLM Inference Optimization & Benchmarking Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Arpit Maurya", email = "arpitbabu802@gmail.com"},
+]
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.45.0",
+    "mlx>=0.20.0",
+    "mlx-lm>=0.20.0",
+    "datasets>=3.0.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "matplotlib>=3.9.0",
+    "psutil>=6.0.0",
+    "pyyaml>=6.0.0",
+    "accelerate>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+inferbench = "inferbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["inferbench*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
