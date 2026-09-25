@@ -1,0 +1,98 @@
+{
+  "experiment": "batch_scaling",
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.17",
+    "cpu_count_physical": 8,
+    "cpu_count_logical": 8,
+    "ram_total_gb": 8.0,
+    "ram_available_gb": 1.6,
+    "torch_version": "2.15.0",
+    "cuda_available": false,
+    "mps_available": true,
+    "pid": 26901,
+    "mlx_version": "0.32.5",
+    "mlx_default_device": "Device(gpu, 0)"
+  },
+  "metadata": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "batch_sizes": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "results": [
+    {
+      "repeats": 3,
+      "ttft_ms": 48.242,
+      "tpot_ms": 21.679,
+      "mean_latency_ms": 728.695,
+      "std_latency_ms": 2.707,
+      "p50_latency_ms": 730.385,
+      "p95_latency_ms": 730.781,
+      "throughput_tok_s": 43.915,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.527,
+      "generated_tokens": 32,
+      "prompt_tokens": 14,
+      "name": "batch_1",
+      "batch_size": 1,
+      "device": "mps"
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 57.898,
+      "tpot_ms": 33.307,
+      "mean_latency_ms": 1097.924,
+      "std_latency_ms": 2.296,
+      "p50_latency_ms": 1099.285,
+      "p95_latency_ms": 1099.746,
+      "throughput_tok_s": 58.292,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 1.055,
+      "generated_tokens": 64,
+      "prompt_tokens": 28,
+      "name": "batch_2",
+      "batch_size": 2,
+      "device": "mps"
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 72.562,
+      "tpot_ms": 32.823,
+      "mean_latency_ms": 1097.741,
+      "std_latency_ms": 0.653,
+      "p50_latency_ms": 1097.965,
+      "p95_latency_ms": 1098.361,
+      "throughput_tok_s": 116.603,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 2.109,
+      "generated_tokens": 128,
+      "prompt_tokens": 56,
+      "name": "batch_4",
+      "batch_size": 4,
+      "device": "mps"
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 109.472,
+      "tpot_ms": 33.415,
+      "mean_latency_ms": 1152.913,
+      "std_latency_ms": 15.395,
+      "p50_latency_ms": 1162.572,
+      "p95_latency_ms": 1164.74,
+      "throughput_tok_s": 222.086,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 4.219,
+      "generated_tokens": 256,
+      "prompt_tokens": 112,
+      "name": "batch_8",
+      "batch_size": 8,
+      "device": "mps"
+    }
+  ]
+}

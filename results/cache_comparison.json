@@ -1,0 +1,76 @@
+{
+  "experiment": "cache_comparison",
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.17",
+    "cpu_count_physical": 8,
+    "cpu_count_logical": 8,
+    "ram_total_gb": 8.0,
+    "ram_available_gb": 1.38,
+    "torch_version": "2.15.0",
+    "cuda_available": false,
+    "mps_available": true,
+    "pid": 26834,
+    "mlx_version": "0.32.5",
+    "mlx_default_device": "Device(gpu, 0)"
+  },
+  "metadata": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "load_time_s": 55.508,
+    "param_stats": {
+      "total_params": 494032768,
+      "trainable_params": 494032768,
+      "non_trainable_params": 0,
+      "weight_memory_mb": 942.29
+    },
+    "correctness": {
+      "agreement_rate": 1.0,
+      "max_logit_diff": 0.0390625,
+      "min_logit_cosine": 0.9999879002571106
+    }
+  },
+  "results": [
+    {
+      "repeats": 3,
+      "ttft_ms": 53.293,
+      "tpot_ms": 72.176,
+      "mean_latency_ms": 4621.037,
+      "std_latency_ms": 27.581,
+      "p50_latency_ms": 4607.771,
+      "p95_latency_ms": 4654.27,
+      "throughput_tok_s": 13.85,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.0,
+      "generated_tokens": 64,
+      "prompt_tokens": 14,
+      "name": "no_cache",
+      "batch_size": 1,
+      "kv_cache": false,
+      "device": "mps",
+      "dtype": "torch.float16",
+      "speedup": 1.0
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 47.428,
+      "tpot_ms": 23.059,
+      "mean_latency_ms": 1518.467,
+      "std_latency_ms": 60.753,
+      "p50_latency_ms": 1552.901,
+      "p95_latency_ms": 1567.768,
+      "throughput_tok_s": 42.217,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.902,
+      "generated_tokens": 64,
+      "prompt_tokens": 14,
+      "name": "kv_cache",
+      "batch_size": 1,
+      "kv_cache": true,
+      "device": "mps",
+      "dtype": "torch.float16",
+      "speedup": 3.043
+    }
+  ]
+}

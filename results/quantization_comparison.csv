@@ -1,0 +1,4 @@
+repeats,ttft_ms,tpot_ms,mean_latency_ms,std_latency_ms,p50_latency_ms,p95_latency_ms,throughput_tok_s,peak_memory_mb,kv_cache_memory_mb,generated_tokens,prompt_tokens,name,batch_size,precision,backend,load_time_s,param_memory_mb,perplexity,mean_cross_entropy
+3,50.52,16.6,1110.706,23.055,1109.649,1136.476,57.646,975.57,0.0,64,14,mlx_fp16,1,FP16,mlx,1.504,942.29,19.4291,2.9668
+3,34.475,10.497,702.858,2.557,701.476,705.946,91.058,515.52,0.0,64,14,mlx_int8,1,INT8,mlx,1.606,500.66,19.4187,2.9662
+3,31.484,7.146,488.208,11.276,480.612,501.795,131.16,280.7,0.0,64,14,mlx_int4,1,INT4,mlx,1.434,265.12,23.6218,3.1622

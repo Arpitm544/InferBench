@@ -1,0 +1,219 @@
+{
+  "experiment": "performance_optimization",
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.17",
+    "cpu_count_physical": 8,
+    "cpu_count_logical": 8,
+    "ram_total_gb": 8.0,
+    "ram_available_gb": 1.59,
+    "torch_version": "2.15.0",
+    "cuda_available": false,
+    "mps_available": true,
+    "pid": 26994,
+    "mlx_version": "0.32.5",
+    "mlx_default_device": "Device(gpu, 0)"
+  },
+  "metadata": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "profiler_baseline_top_ops": [
+      {
+        "op_name": "aten::is_nonzero",
+        "count": 24,
+        "cpu_time_total_ms": 306.536,
+        "self_cpu_time_ms": 0.025,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::item",
+        "count": 24,
+        "cpu_time_total_ms": 306.511,
+        "self_cpu_time_ms": 0.044,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::_local_scalar_dense",
+        "count": 24,
+        "cpu_time_total_ms": 306.466,
+        "self_cpu_time_ms": 306.429,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::linear",
+        "count": 1352,
+        "cpu_time_total_ms": 41.14,
+        "self_cpu_time_ms": 38.576,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::to",
+        "count": 1654,
+        "cpu_time_total_ms": 5.9,
+        "self_cpu_time_ms": 0.586,
+        "cpu_memory_mb": 0.002
+      },
+      {
+        "op_name": "aten::_to_copy",
+        "count": 1244,
+        "cpu_time_total_ms": 5.314,
+        "self_cpu_time_ms": 1.31,
+        "cpu_memory_mb": 0.002
+      },
+      {
+        "op_name": "aten::mul",
+        "count": 1776,
+        "cpu_time_total_ms": 4.262,
+        "self_cpu_time_ms": 4.218,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::copy_",
+        "count": 1444,
+        "cpu_time_total_ms": 3.83,
+        "self_cpu_time_ms": 3.535,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::add",
+        "count": 1168,
+        "cpu_time_total_ms": 3.541,
+        "self_cpu_time_ms": 2.744,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::flatten",
+        "count": 2704,
+        "cpu_time_total_ms": 1.599,
+        "self_cpu_time_ms": 1.157,
+        "cpu_memory_mb": 0.0
+      }
+    ],
+    "profiler_optimized_top_ops": [
+      {
+        "op_name": "aten::is_nonzero",
+        "count": 23,
+        "cpu_time_total_ms": 184.479,
+        "self_cpu_time_ms": 0.018,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::item",
+        "count": 23,
+        "cpu_time_total_ms": 184.46,
+        "self_cpu_time_ms": 0.03,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::_local_scalar_dense",
+        "count": 23,
+        "cpu_time_total_ms": 184.431,
+        "self_cpu_time_ms": 184.393,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::linear",
+        "count": 1352,
+        "cpu_time_total_ms": 13.814,
+        "self_cpu_time_ms": 7.187,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::to",
+        "count": 1694,
+        "cpu_time_total_ms": 8.773,
+        "self_cpu_time_ms": 0.576,
+        "cpu_memory_mb": 0.002
+      },
+      {
+        "op_name": "aten::_to_copy",
+        "count": 1284,
+        "cpu_time_total_ms": 8.197,
+        "self_cpu_time_ms": 1.057,
+        "cpu_memory_mb": 0.002
+      },
+      {
+        "op_name": "aten::copy_",
+        "count": 1324,
+        "cpu_time_total_ms": 6.354,
+        "self_cpu_time_ms": 6.096,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::mul",
+        "count": 1776,
+        "cpu_time_total_ms": 3.379,
+        "self_cpu_time_ms": 3.342,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::add",
+        "count": 1168,
+        "cpu_time_total_ms": 3.028,
+        "self_cpu_time_ms": 2.324,
+        "cpu_memory_mb": 0.0
+      },
+      {
+        "op_name": "aten::addmm",
+        "count": 504,
+        "cpu_time_total_ms": 2.26,
+        "self_cpu_time_ms": 1.357,
+        "cpu_memory_mb": 0.0
+      }
+    ]
+  },
+  "results": [
+    {
+      "repeats": 3,
+      "ttft_ms": 44.866,
+      "tpot_ms": 58.405,
+      "mean_latency_ms": 1863.596,
+      "std_latency_ms": 26.93,
+      "p50_latency_ms": 1862.003,
+      "p95_latency_ms": 1893.812,
+      "throughput_tok_s": 17.175,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.0,
+      "generated_tokens": 32,
+      "prompt_tokens": 14,
+      "name": "1_baseline_no_cache",
+      "batch_size": 1,
+      "speedup": 1.0
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 45.285,
+      "tpot_ms": 21.963,
+      "mean_latency_ms": 733.918,
+      "std_latency_ms": 3.207,
+      "p50_latency_ms": 731.802,
+      "p95_latency_ms": 737.786,
+      "throughput_tok_s": 43.602,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.527,
+      "generated_tokens": 32,
+      "prompt_tokens": 14,
+      "name": "2_kv_cached",
+      "batch_size": 1,
+      "speedup": 2.539
+    },
+    {
+      "repeats": 3,
+      "ttft_ms": 45.748,
+      "tpot_ms": 21.686,
+      "mean_latency_ms": 726.912,
+      "std_latency_ms": 5.718,
+      "p50_latency_ms": 730.266,
+      "p95_latency_ms": 731.473,
+      "throughput_tok_s": 44.025,
+      "peak_memory_mb": 960.14,
+      "kv_cache_memory_mb": 0.0,
+      "generated_tokens": 32,
+      "prompt_tokens": 14,
+      "name": "3_optimized_prealloc",
+      "batch_size": 1,
+      "speedup": 2.564
+    }
+  ]
+}

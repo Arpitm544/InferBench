@@ -1,0 +1,5 @@
+repeats,ttft_ms,tpot_ms,mean_latency_ms,std_latency_ms,p50_latency_ms,p95_latency_ms,throughput_tok_s,peak_memory_mb,kv_cache_memory_mb,generated_tokens,prompt_tokens,name,batch_size,device
+3,48.242,21.679,728.695,2.707,730.385,730.781,43.915,960.14,0.527,32,14,batch_1,1,mps
+3,57.898,33.307,1097.924,2.296,1099.285,1099.746,58.292,960.14,1.055,64,28,batch_2,2,mps
+3,72.562,32.823,1097.741,0.653,1097.965,1098.361,116.603,960.14,2.109,128,56,batch_4,4,mps
+3,109.472,33.415,1152.913,15.395,1162.572,1164.74,222.086,960.14,4.219,256,112,batch_8,8,mps

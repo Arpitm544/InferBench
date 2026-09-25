@@ -1,0 +1,4 @@
+repeats,ttft_ms,tpot_ms,mean_latency_ms,std_latency_ms,p50_latency_ms,p95_latency_ms,throughput_tok_s,peak_memory_mb,kv_cache_memory_mb,generated_tokens,prompt_tokens,name,batch_size,speedup
+3,44.866,58.405,1863.596,26.93,1862.003,1893.812,17.175,960.14,0.0,32,14,1_baseline_no_cache,1,1.0
+3,45.285,21.963,733.918,3.207,731.802,737.786,43.602,960.14,0.527,32,14,2_kv_cached,1,2.539
+3,45.748,21.686,726.912,5.718,730.266,731.473,44.025,960.14,0.0,32,14,3_optimized_prealloc,1,2.564

@@ -1,0 +1,3 @@
+repeats,ttft_ms,tpot_ms,mean_latency_ms,std_latency_ms,p50_latency_ms,p95_latency_ms,throughput_tok_s,peak_memory_mb,kv_cache_memory_mb,generated_tokens,prompt_tokens,name,batch_size,kv_cache,device,dtype,speedup
+3,53.293,72.176,4621.037,27.581,4607.771,4654.27,13.85,960.14,0.0,64,14,no_cache,1,False,mps,torch.float16,1.0
+3,47.428,23.059,1518.467,60.753,1552.901,1567.768,42.217,960.14,0.902,64,14,kv_cache,1,True,mps,torch.float16,3.043

@@ -1,0 +1,95 @@
+{
+  "experiment": "numerical_stability",
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.17",
+    "cpu_count_physical": 8,
+    "cpu_count_logical": 8,
+    "ram_total_gb": 8.0,
+    "ram_available_gb": 1.51,
+    "torch_version": "2.15.0",
+    "cuda_available": false,
+    "mps_available": true,
+    "pid": 26835,
+    "mlx_version": "0.32.5",
+    "mlx_default_device": "Device(gpu, 0)"
+  },
+  "metadata": {
+    "zero_quant_finite": true,
+    "zero_scale": 1.0
+  },
+  "results": [
+    {
+      "magnitude": 1.0,
+      "naive_nan_count": 0,
+      "naive_inf_count": 0,
+      "naive_max_error": 0.0,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 10.0,
+      "naive_nan_count": 0,
+      "naive_inf_count": 0,
+      "naive_max_error": 1.4901161193847656e-08,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 50.0,
+      "naive_nan_count": 0,
+      "naive_inf_count": 0,
+      "naive_max_error": 5.960464477539063e-08,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 100.0,
+      "naive_nan_count": 3,
+      "naive_inf_count": 0,
+      "naive_max_error": NaN,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 500.0,
+      "naive_nan_count": 3,
+      "naive_inf_count": 0,
+      "naive_max_error": NaN,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 1000.0,
+      "naive_nan_count": 3,
+      "naive_inf_count": 0,
+      "naive_max_error": NaN,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    },
+    {
+      "magnitude": 5000.0,
+      "naive_nan_count": 3,
+      "naive_inf_count": 0,
+      "naive_max_error": NaN,
+      "stable_nan_count": 0,
+      "stable_inf_count": 0,
+      "stable_max_error": 0.0,
+      "stable_sum": 1.0
+    }
+  ]
+}
