@@ -33,41 +33,47 @@ InferBench/
 └── DEBUGGING_REPORT.md
 ```
 
-## Quickstart
+## Setup
 
-```bash
+Use Python 3.11 on Apple Silicon to run the published benchmark with PyTorch MPS
+and MLX. The first model or dataset run downloads its inputs. Run from the
+repository root:
+
+```sh
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e . --no-deps
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+python -m inferbench --help
+python -m pytest tests/
 ```
 
-### Run Automated Tests
+## Reproduce the KV-cache result
 
-```bash
-pytest tests/ -v
+```sh
+python -m inferbench --config configs/benchmark.yaml benchmark --experiment kv-cache
 ```
 
-### CLI Workflows
+The checked-in config uses Qwen2.5-0.5B-Instruct, FP16, seed 42, two warmups,
+five timed repeats, and up to 64 new tokens. The command prints the output
+paths for the comparison JSON and CSV under `results/`. In the JSON, compare
+the baseline and cached end-to-end times and check the greedy token agreement
+in the correctness metadata. The published run on an 8 GB Apple Silicon Mac
+reported **3.043×** speedup and **1.0** agreement on the correctness check.
+Timings depend on hardware, runtime versions, and background load.
+The configuration tracks the model's `main` revision.
 
-```bash
-# Baseline vs KV-cached generation
-python -m inferbench generate --prompt "Explain machine learning" --max-tokens 100 --no-cache
-python -m inferbench generate --prompt "Explain machine learning" --max-tokens 100 --cache
+### Other experiments
 
-# Run individual benchmarks
-python -m inferbench benchmark --experiment kv-cache --repeats 10
-python -m inferbench benchmark --experiment quantization --backend mlx
-
-# Run all 6 experiments
-python -m inferbench benchmark --all
-
-# Evaluate WikiText-2 perplexity
-python -m inferbench evaluate --dataset wikitext-2
-
-# Generate figures and RESEARCH_REPORT.md
-python -m inferbench report
+```sh
+python -m inferbench --config configs/benchmark.yaml benchmark --experiment quantization --backend mlx
+python -m inferbench --config configs/benchmark.yaml evaluate --dataset wikitext-2
+python -m inferbench --config configs/benchmark.yaml benchmark --all
+python -m inferbench --config configs/benchmark.yaml report --output results/local-report.md
 ```
+
+See the [published report](RESEARCH_REPORT.md) for the full tables and the
+[debugging report](DEBUGGING_REPORT.md) for failure cases and hardware limits.
 
 ## Documentation
 
