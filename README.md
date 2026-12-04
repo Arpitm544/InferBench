@@ -63,6 +63,33 @@ reported **3.043×** speedup and **1.0** agreement on the correctness check.
 Timings depend on hardware, runtime versions, and background load.
 The configuration tracks the model's `main` revision.
 
+## Fresh-checkout benchmark results
+
+Run on 4 December 2026 from commit `962d36b` on an 8 GB Apple Silicon Mac
+with Python 3.11.18, PyTorch 2.15.0, and MLX 0.32.5. The run used the checked-in
+configuration and Qwen checkpoint `7ae557604adf67be50417f59c2c2f167def9a775`.
+An initial concurrent run hit a Metal memory limit. The measurements below
+come from rerunning all six experiments individually with the other model
+training paused so each experiment started in a fresh process.
+
+```sh
+for experiment in kv-cache context-scaling quantization batch-scaling numerical-stability performance; do
+  python -m inferbench --config configs/benchmark.yaml benchmark --experiment "$experiment" || break
+done
+```
+
+| Experiment | Fresh result |
+| --- | --- |
+| KV cache | Mean latency fell from 3,626.8 ms to 1,214.8 ms (**2.985×**). Greedy token agreement was **100%**. |
+| Context scaling | Throughput was **47.63, 41.25, 34.94, and 25.75 tokens/s** at target contexts of 128, 256, 512, and 1,024 tokens. |
+| MLX quantization | FP16, INT8, and INT4 used **942.29, 500.66, and 265.12 MiB** of parameters, respectively. WikiText-2 perplexity was **19.4291, 19.4187, and 23.6218** on the configured sample. |
+| Batch scaling | Aggregate throughput rose from **52.47** tokens/s at batch size 1 to **261.78** tokens/s at batch size 8. |
+| Numerical stability | Stable softmax returned finite outputs at every tested magnitude, through **5,000**. The naive version first returned NaNs at magnitude 100. |
+| Performance optimization | KV caching and preallocation were **2.520×** faster than uncached decoding in this experiment and **1.044×** faster than caching alone. |
+
+These timings are measurements from one machine. The [research report](RESEARCH_REPORT.md)
+contains the earlier run and its methodology.
+
 ### Other experiments
 
 ```sh
