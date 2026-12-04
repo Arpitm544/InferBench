@@ -90,6 +90,30 @@ done
 These timings are measurements from one machine. The [research report](RESEARCH_REPORT.md)
 contains the earlier run and its methodology.
 
+### MLX precision and context-length pilot
+
+All 12 combinations of FP16, INT8, and INT4 with 128, 256, 512, and 1,024
+input tokens completed on the 8 GB Apple Silicon Mac. Each combination used
+one warmup and one timed run in a fresh process, with the same prompt tokens
+across precisions and exactly 64 generated tokens. Peak MLX memory measures
+MLX allocations during the timed run. See the [raw results](results/mlx_context_sweep.csv).
+
+At 1,024 input tokens, INT4 increased decode throughput from 73.8 to 149.2
+tokens/s and reduced peak MLX memory from 1,445 to 926 MiB versus FP16.
+Time to first token increased from 435 to 549 ms. All three precisions fit
+at that length. The pilot used MLX 0.32.5 and MLX-LM 0.32.2.
+
+```sh
+for precision in fp16 int8 int4; do
+  for context in 128 256 512 1024; do
+    python -m experiments.mlx_context_sweep "$precision" "$context" || exit 1
+  done
+done
+```
+
+The script prints one CSV row per run. The checked-in CSV lists the column
+names and records the pinned model revision.
+
 ### Other experiments
 
 ```sh
