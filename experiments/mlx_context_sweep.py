@@ -31,12 +31,12 @@ def generate(model, prompt):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("precision", choices=["fp16", "int8", "int4"])
+    parser.add_argument("precision", choices=["bf16", "int8", "int4"])
     parser.add_argument("context", type=int, choices=[128, 256, 512, 1024])
     args = parser.parse_args()
 
     model, tokenizer = load(MODEL, revision=CHECKPOINT)
-    if args.precision != "fp16":
+    if args.precision != "bf16":
         nn.quantize(model, group_size=64, bits=int(args.precision[3:]))
     mx.eval(model.parameters())
     phrase = tokenizer.encode(
