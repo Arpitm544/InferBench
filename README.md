@@ -106,3 +106,52 @@ See the [published report](RESEARCH_REPORT.md) for the full tables and the
 
 - [RESEARCH_REPORT.md](RESEARCH_REPORT.md) — Experimental methodology, actual measurements, graphs, and conclusions.
 - [DEBUGGING_REPORT.md](DEBUGGING_REPORT.md) — Numerical stability and system-level failure analyses with regression tests.
+
+## Compare against Transformers on a small laptop
+
+Preview the comparison without importing a model or running inference.
+
+```sh
+python -m inferbench compare
+```
+
+Run a short comparison when the machine has available memory.
+
+```sh
+python -m inferbench compare --execute
+```
+
+The default compares InferBench's uncached and cached loops against
+Transformers `generate()`, using the same model instance, prompt, FP16 weights
+on MPS, greedy decoding, EOS handling, and 16-token limit. CPU runs use FP32.
+The Qwen2.5-0.5B-Instruct checkpoint is pinned to
+`7ae557604adf67be50417f59c2c2f167def9a775`. It must already be in the Hugging Face
+cache. This command runs offline.
+
+The worker runs at lower priority with two CPU threads, batch size one, one
+warmup round, two timed rounds, and a two-second rest after each call. It
+checks for at least 3 GiB of available system memory before loading. A parent
+process stops it if available memory drops below 2 GiB, worker resident
+memory exceeds 2 GiB, or 180 seconds pass. On MPS, Metal allocations are capped
+at 1.5 GiB or the device's recommended limit, whichever is smaller.
+These limits reduce interference with other apps. They cannot guarantee
+responsiveness or catch every short memory spike.
+
+Use `--tokens 1..64`, `--repeats 1..8`, `--device cpu`, or `--prompt "text"`
+to adjust the workload. Total context is limited to 256 tokens. These settings
+apply only to the `compare` command.
+
+Each successful comparison writes a new timestamped JSON file under `results/`.
+Use `--output path/to/new.json` to choose a destination. Existing files are
+preserved. The JSON contains every warmup and measured call, token IDs,
+exact agreement against the uncached warmup, full checkpoint revision,
+framework versions, prompt, hardware, and generation settings.
+
+The measurement covers tokenization and the complete generation call through
+copying output IDs to CPU. The custom paths also decode text and synchronize
+each token internally. Transformers synchronizes at call boundaries.
+Consequently these results compare the current public entry points, including
+their overhead. Model loading and the rests are outside the measurements.
+Two timed trials are a smoke check; collect more independent runs before
+making a general performance claim. Early EOS can shorten a call, so compare
+the recorded lengths and token IDs alongside latency.
