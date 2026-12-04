@@ -6,24 +6,6 @@ import argparse
 import json
 from typing import Sequence
 
-from experiments.batch_scaling import run_batch_scaling
-from experiments.cache_comparison import run_cache_comparison
-from experiments.context_scaling import run_context_scaling
-from experiments.numerical_stability import run_numerical_stability
-from experiments.performance_optimization import run_performance_optimization
-from experiments.quantization_comparison import run_quantization_comparison
-from inferbench.config import load_config, set_seed
-from inferbench.evaluation.dataset import build_token_chunks, load_wikitext2
-from inferbench.evaluation.perplexity import compute_pytorch_perplexity
-from inferbench.inference.baseline import generate_baseline
-from inferbench.inference.cached import generate_cached
-from inferbench.model_loader import load_pytorch_model
-from inferbench.optimization.mlx_backend import (
-    compute_mlx_perplexity,
-    generate_mlx,
-    load_mlx_model,
-)
-from inferbench.reporting.report import generate_research_report
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -33,6 +15,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--config", type=str, default=None, help="Path to YAML configuration.")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    subparsers.add_parser("compare", help="Preview the bounded standard-generation comparison.",
+                         add_help=False)
 
     # generate
     gen_p = subparsers.add_parser("generate", help="Run autoregressive text generation.")
@@ -82,7 +67,33 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
-    args = parser.parse_args(argv)
+    args, remaining = parser.parse_known_args(argv)
+    if args.command == "compare":
+        from inferbench.compare import main as compare_main
+
+        return compare_main(remaining)
+    if remaining:
+        parser.error("unrecognized arguments: " + " ".join(remaining))
+
+    from experiments.batch_scaling import run_batch_scaling
+    from experiments.cache_comparison import run_cache_comparison
+    from experiments.context_scaling import run_context_scaling
+    from experiments.numerical_stability import run_numerical_stability
+    from experiments.performance_optimization import run_performance_optimization
+    from experiments.quantization_comparison import run_quantization_comparison
+    from inferbench.config import load_config, set_seed
+    from inferbench.evaluation.dataset import build_token_chunks, load_wikitext2
+    from inferbench.evaluation.perplexity import compute_pytorch_perplexity
+    from inferbench.inference.baseline import generate_baseline
+    from inferbench.inference.cached import generate_cached
+    from inferbench.model_loader import load_pytorch_model
+    from inferbench.optimization.mlx_backend import (
+        compute_mlx_perplexity,
+        generate_mlx,
+        load_mlx_model,
+    )
+    from inferbench.reporting.report import generate_research_report
+
     cfg = load_config(args.config)
     set_seed(cfg.seed)
 
